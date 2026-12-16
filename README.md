@@ -47,9 +47,7 @@ memory/
 ├── README_zh.md        # Chinese translation
 ├── LICENSE             # AGPL-3.0 + Apache-2.0 dual license
 ├── NOTICE              # Copyright, trademark and third-party notices
-├── .gitignore
-└── .github/
-    └── README.md       # GitHub automation for this leaf repo
+└── .gitignore
 ```
 
 Design documents and reference distribution specifications are maintained in the
@@ -66,8 +64,8 @@ Memory changes are governed by management-repository workflows (each ≤ 2 jobs)
 | `nightly.yml` | `nightly-test-suite` (formal verification of `mm/share_pool.c`; 72h soak for memory-leak / refcount drift) + `nightly-revert-or-budget` | Nightly cron |
 | `release.yml` | `build-and-sign` (SBOM scan of `memory/`) + `publish-release` | Release tag |
 
-Language-level CI (C, memory-tier unit tests) is delegated to this leaf
-repository's own `.github/workflows/`.
+Language-level CI (C, memory-tier unit tests) is now centralized in the management repository under
+`ci/suites/memory/` (workflows in `.github/workflows/`).
 
 ## Development Guide
 
